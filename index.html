@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Shop Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="authPage" class="center">
+  <div class="card">
+    <h2 class="text-center">Admin Login</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button class="btn-blue" onclick="login()">Login</button>
+    <button class="btn-outline" onclick="register()">Register</button>
+    <p id="authMsg" class="text-center text-red"></p>
+  </div>
+</div>
+
+<div id="dashboardApp" class="app" style="display:none">
+
+<div class="sidebar">
+  <h2>ShopAdmin</h2>
+  <div class="nav">
+    <a class="active-nav" onclick="switchTab('dashboard',this)">Dashboard</a>
+    <a onclick="switchTab('products',this)">Products</a>
+    <a onclick="switchTab('shop',this)">Shop</a>
+    <a onclick="switchTab('orders',this)">Orders</a>
+    <a onclick="switchTab('customers',this)">Customers</a>
+  </div>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+<button class="burger" onclick="toggleMenu()">☰ Menu</button>
+
+<div id="dashboard" class="section active">
+  <div class="grid grid-4">
+    <div class="box">Products <h3 id="statProducts">0</h3></div>
+    <div class="box">Orders <h3 id="statOrders">0</h3></div>
+    <div class="box">Customers <h3 id="statCustomers">0</h3></div>
+    <div class="box">Sales ₱<span id="statSales">0</span></div>
+  </div>
+</div>
+
+<div id="products" class="section">
+  <h3>Add Product</h3>
+  <input id="newProductName" placeholder="Product Name">
+  <input id="newProductPrice" type="number" placeholder="Price">
+  <input id="newProductImage" placeholder="Image URL">
+  <button class="btn-blue" onclick="saveProduct()">Save</button>
+  <div id="productList" class="grid grid-3"></div>
+</div>
+
+<div id="shop" class="section">
+  <div class="grid grid-3">
+    <div id="shopProducts" class="grid grid-3"></div>
+    <div class="cart">
+      <h3>Cart</h3>
+      <ul id="cartList"></ul>
+      <p>Total ₱<span id="cartTotal">0</span></p>
+      <button class="btn-blue" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+</div>
+
+<div id="orders" class="section">
+  <div id="orderList"></div>
+</div>
+
+<div id="customers" class="section">
+  <ul id="customerList"></ul>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
